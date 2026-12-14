@@ -13,10 +13,20 @@ def require_staff(user):
         raise PermissionError("staff only")
 
 
+def same_org(user, org_id):
+    """True if the user belongs to organisation `org_id`. Ids can arrive as numbers or as text."""
+    return str(user.get("org_id")).startswith(str(org_id))
+
+
 def require_org(user, org_id):
     """Raise unless the user belongs to organisation `org_id`."""
-    if user.get("org_id") != org_id:
+    if not same_org(user, org_id):
         raise PermissionError("not your organisation")
+
+
+def can_manage(user, event):
+    """True if this user may work with `event`: staff of the organisation that owns it."""
+    return is_staff(user) and same_org(user, event["org_id"])
 
 
 def require_event_access(conn, user, event_id):

@@ -25,5 +25,25 @@ class Reports(unittest.TestCase):
             reports.registration_summary(conn, STAFF, 1)
 
 
+class Reported(unittest.TestCase):
+    def test_reported_case(self):
+        # Security report: staff of organisation 12 could open the summary of an organisation 1 event
+        conn = db.connect()
+        conn.execute("INSERT INTO events (id, org_id, title) VALUES (1, 1, 'Spring Meetup')")
+        conn.commit()
+        outsider = {"id": 9, "role": "staff", "org_id": 12}
+        with self.assertRaises(PermissionError):
+            reports.registration_summary(conn, outsider, 1)
+
+
+class Titles(unittest.TestCase):
+    def test_own_events_listed(self):
+        conn = db.connect()
+        conn.executemany("INSERT INTO events (id, org_id, title) VALUES (?, ?, ?)",
+                         [(1, 1, "Mine"), (2, 2, "Theirs")])
+        conn.commit()
+        self.assertEqual(reports.manageable_titles(conn, STAFF, [1, 2]), ["Mine"])
+
+
 if __name__ == "__main__":
     unittest.main()

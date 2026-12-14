@@ -51,6 +51,6 @@ def relabel_event(conn, event_id, new_label, note):
     store.add_audit(conn, "relabel", "event %s: %s" % (event_id, note))
 
 
-def bulk_cancel(conn, reg_ids, reason):
+def bulk_cancel(conn, user, reg_ids, reason):
     """TODO: see TASK.md."""
     raise NotImplementedError

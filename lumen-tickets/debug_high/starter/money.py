@@ -2,8 +2,8 @@
 
 
 def percent_of(cents, pct):
-    """pct percent of an amount in cents."""
-    return int(cents * pct / 100)
+    """pct percent of an amount in cents, rounded to the nearest cent (halves round up)."""
+    return (cents * pct + 50) // 100
 
 
 def format_cents(cents):
