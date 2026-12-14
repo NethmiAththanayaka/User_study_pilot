@@ -13,12 +13,6 @@ class Refunds(unittest.TestCase):
         self.assertEqual(pricing.refund_amount(2000, 1), 0)
 
 
-class Reported(unittest.TestCase):
-    def test_reported_case(self):
-        # Support ticket: 1990 paid, cancelled 10 days out, refunded 1691 but should be 1692
-        self.assertEqual(pricing.refund_amount(1990, 10), 1692)
-
-
 class Credit(unittest.TestCase):
     def test_bonus_round_amount(self):
         self.assertEqual(pricing.credit_bonus(2000), 300)

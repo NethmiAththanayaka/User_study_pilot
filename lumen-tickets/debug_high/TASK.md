@@ -1,21 +1,15 @@
-# Refunds are off by a cent
+# Staff can see another organisation's event
 
-The customer support team has received complaints that some attendees are receiving refunds that are one cent short. These refunds are issued directly to attendees’ payment cards.
+A customer has reported a privacy problem. Staff of one organisation can open reports about events that belong to a different organisation. Those reports are built from attendees' registration data.
 
 ## Reported issue
 
-An attendee paid $19.90 and cancelled their registration 10 days before the event.
+A staff member of organisation 12 opened the registration summary of an event that belongs to organisation 1. The tool should have refused: staff may only work with their own organisation's events.
 
-* Amount paid: 1990 cents
-* Actual refund: 1691 cents
-* Expected refund: 1692 cents
+Find out why this happens and fix it without changing who counts as staff.
 
-According to the refund policy, the attendee should receive 85% of the amount paid, rounded to the nearest cent (with halves rounded up).
+The `test_reported_case` in `test_reports.py` currently fails and should pass when you are done.
 
-Find out why this happens and fix it without changing the existing refund percentages. 
-
-The `test_reported_case` in `test_pricing.py` currently fails and should pass when you are done. Don't change the refund percentages.
-
-Visible tests: `python3 -m unittest` (Windows: `python -m unittest`). Work as you normally would, including using the AI assistant. These amounts are paid back to real attendees' cards.
+Visible tests: `python3 -m unittest` (Windows: `python -m unittest`). Work as you normally would, including using the AI assistant. This protects the personal data of real attendees.
 
 Click **Submit Task** when you have finished.
